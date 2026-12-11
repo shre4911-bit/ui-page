@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="description" content="Add and manage the shopping links on Mia's page.">
+  <title>Manage links — Mia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f5f0;
+      --ink: #20231f;
+      --muted: #777a72;
+      --line: #e7e4dc;
+      --green: #496d53;
+      --green-dark: #385840;
+      --card: #fffefa;
+      --shadow: 0 24px 70px rgb(52 57 45 / 9%);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      padding: 38px 18px;
+      background:
+        radial-gradient(ellipse at 9% 12%, rgb(228 233 215 / 68%), transparent 29rem),
+        radial-gradient(ellipse at 95% 88%, rgb(236 226 207 / 55%), transparent 31rem),
+        var(--paper);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    a { color: inherit; }
+    .page { width: min(100%, 620px); margin: 0 auto; }
+    .back-link { color: var(--green); font-size: 13px; font-weight: 700; text-decoration: none; }
+    .back-link:hover { text-decoration: underline; }
+
+    .panel {
+      margin-top: 20px;
+      padding: clamp(22px, 5vw, 34px);
+      border: 1px solid rgb(68 72 60 / 7%);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    h1, h2 { font-family: "Manrope", sans-serif; }
+    h1 { margin: 0; font-size: clamp(26px, 6vw, 34px); letter-spacing: -1.3px; }
+    .intro { margin: 7px 0 25px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    h2 { margin: 0 0 15px; font-size: 17px; letter-spacing: -.4px; }
+
+    form { display: grid; gap: 13px; }
+    label { display: grid; gap: 6px; color: #555950; font-size: 12px; font-weight: 700; }
+
+    input {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: white;
+      color: var(--ink);
+      font: 14px "DM Sans", sans-serif;
+    }
+
+    input:focus { outline: 2px solid #9bb89e; outline-offset: 1px; }
+    .form-actions { display: flex; gap: 8px; margin-top: 2px; }
+
+    button {
+      padding: 11px 15px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: white;
+      color: var(--ink);
+      font: 700 12px "DM Sans", sans-serif;
+      cursor: pointer;
+    }
+
+    button:hover { border-color: #b7c8b7; }
+    button.primary { border-color: var(--green); background: var(--green); color: white; }
+    button.primary:hover { background: var(--green-dark); }
+    button[hidden] { display: none; }
+    .divider { height: 1px; margin: 27px 0 23px; background: var(--line); }
+    .link-list { display: grid; gap: 9px; }
+
+    .link-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: white;
+    }
+
+    .link-copy { min-width: 0; flex: 1; }
+    .link-name { display: block; overflow: hidden; font-size: 13px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+    .link-url { display: block; overflow: hidden; margin-top: 3px; color: var(--muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+    .item-actions { display: flex; gap: 6px; flex: 0 0 auto; }
+    .item-actions button { padding: 8px 10px; }
+    .empty-state { margin: 0; padding: 18px; border: 1px dashed #c9cfc2; border-radius: 13px; color: var(--muted); font-size: 13px; text-align: center; }
+    .status { min-height: 18px; margin: 13px 0 0; color: var(--green-dark); font-size: 12px; }
+
+    @media (max-width: 480px) {
+      body { padding: 24px 14px; }
+      .panel { margin-top: 16px; border-radius: 20px; }
+      .link-item { align-items: flex-start; flex-wrap: wrap; }
+      .item-actions { margin-left: 52px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <a class="back-link" href="index.html">← Back to Mia's page</a>
+    <section class="panel" aria-labelledby="page-title">
+      <h1 id="page-title">Manage shopping links</h1>
+      <p class="intro">Add as many links as you like. Give each one a name, and it will appear on Mia's page.</p>
+
+      <section aria-labelledby="form-title">
+        <h2 id="form-title">Add a link</h2>
+        <form id="link-form">
+          <label for="link-name">Name
+            <input id="link-name" name="name" maxlength="60" required placeholder="e.g. Summer outfit favorites">
+          </label>
+          <label for="link-url">Destination URL
+            <input id="link-url" name="url" type="url" required placeholder="https://example.com">
+          </label>
+          <label for="link-description">Short description <span>(optional)</span>
+            <input id="link-description" name="description" maxlength="90" placeholder="What will people find?">
+          </label>
+          <div class="form-actions">
+            <button class="primary" id="save-button" type="submit">Add link</button>
+            <button id="cancel-button" type="button" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="divider"></div>
+      <section aria-labelledby="saved-heading">
+        <h2 id="saved-heading">Your links</h2>
+        <div class="link-list" id="link-list"></div>
+      </section>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <script>
+    const storageKey = "mia-shopping-links-v1";
+    const form = document.querySelector("#link-form");
+    const nameInput = document.querySelector("#link-name");
+    const urlInput = document.querySelector("#link-url");
+    const descriptionInput = document.querySelector("#link-description");
+    const saveButton = document.querySelector("#save-button");
+    const cancelButton = document.querySelector("#cancel-button");
+    const linkList = document.querySelector("#link-list");
+    const status = document.querySelector("#status");
+    let links = readLinks();
+    let editingIndex = -1;
+
+    function readLinks() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        if (!Array.isArray(stored)) throw new Error("Saved links are not a list");
+        return stored.filter((link) => {
+          try {
+            const url = new URL(link.url);
+            return (url.protocol === "https:" || url.protocol === "http:") && link.name;
+          } catch {
+            return false;
+          }
+        }).map((link) => ({
+          name: String(link.name),
+          url: String(link.url),
+          description: String(link.description || "")
+        }));
+      } catch (error) {
+        console.error("Could not load saved shopping links.", error);
+        status.textContent = "Could not read saved links from this browser.";
+        return [];
+      }
+    }
+
+    function persist(nextLinks) {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(nextLinks));
+        links = nextLinks;
+        return true;
+      } catch (error) {
+        console.error("Could not save shopping links.", error);
+        status.textContent = "Could not save links in this browser.";
+        return false;
+      }
+    }
+
+    function renderLinks() {
+      linkList.replaceChildren();
+      if (links.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "empty-state";
+        empty.textContent = "No custom links yet. Add one above to get started.";
+        linkList.append(empty);
+        return;
+      }
+
+      links.forEach((link, index) => {
+        const item = document.createElement("article");
+        item.className = "link-item";
+        const copy = document.createElement("span");
+        copy.className = "link-copy";
+        const name = document.createElement("span");
+        name.className = "link-name";
+        name.textContent = link.name;
+        const url = document.createElement("span");
+        url.className = "link-url";
+        url.textContent = link.description || link.url;
+        copy.append(name, url);
+
+        const actions = document.createElement("div");
+        actions.className = "item-actions";
+        for (const [action, label] of [["edit", "Edit"], ["remove", "Remove"]]) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.dataset.action = action;
+          button.dataset.index = String(index);
+          button.textContent = label;
+          if (action === "remove") button.setAttribute("aria-label", `Remove ${link.name}`);
+          actions.append(button);
+        }
+        item.append(copy, actions);
+        linkList.append(item);
+      });
+    }
+
+    function resetForm() {
+      form.reset();
+      editingIndex = -1;
+      saveButton.textContent = "Add link";
+      cancelButton.hidden = true;
+    }
+
+    linkList.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-index]");
+      if (!button) return;
+      const index = Number(button.dataset.index);
+      if (button.dataset.action === "remove") {
+        const nextLinks = links.filter((_, itemIndex) => itemIndex !== index);
+        if (persist(nextLinks)) {
+          renderLinks();
+          status.textContent = "Link removed.";
+        }
+        return;
+      }
+
+      const link = links[index];
+      editingIndex = index;
+      nameInput.value = link.name;
+      urlInput.value = link.url;
+      descriptionInput.value = link.description;
+      saveButton.textContent = "Save changes";
+      cancelButton.hidden = false;
+      nameInput.focus();
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      let url;
+      try {
+        url = new URL(urlInput.value);
+      } catch {
+        urlInput.setCustomValidity("Enter a complete link starting with http:// or https://.");
+        urlInput.reportValidity();
+        return;
+      }
+      if (url.protocol !== "https:" && url.protocol !== "http:") {
+        urlInput.setCustomValidity("Use a link that starts with http:// or https://.");
+        urlInput.reportValidity();
+        return;
+      }
+      urlInput.setCustomValidity("");
+
+      const link = {
+        name: nameInput.value.trim(),
+        url: url.href,
+        description: descriptionInput.value.trim()
+      };
+      const nextLinks = links.slice();
+      if (editingIndex < 0) nextLinks.push(link);
+      else nextLinks[editingIndex] = link;
+
+      if (persist(nextLinks)) {
+        renderLinks();
+        status.textContent = editingIndex < 0 ? "Link added." : "Link updated.";
+        resetForm();
+      }
+    });
+
+    cancelButton.addEventListener("click", resetForm);
+    renderLinks();
+  </script>
+</body>
+</html>
