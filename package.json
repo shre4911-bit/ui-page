@@ -6,8 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:mia": "vite build --config vite.mia.config.js",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "preview:mia": "vite preview --config vite.mia.config.js"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.2",
